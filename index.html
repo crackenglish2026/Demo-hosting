@@ -1001,10 +1001,10 @@
 
     spotAvatar.textContent = handle ? handle.charAt(0).toUpperCase() : "?";
     spotHandle.textContent = handleText;
-    spotPoints.textContent = pts.toLocaleString("en-US");
+    spotPoints.textContent = "0";
     spotSub.textContent = shown
-      ? "Ranked by your total points \u2014 buy more eggs to earn more points and climb to the top."
-      : "Pick an amount above \u2014 your points will show here live. Buy more to climb to the top.";
+      ? pts.toLocaleString("en-US") + " points will be added after payment \u2014 buy more to climb to the top."
+      : "Your points stay 0 until payment \u2014 pick an amount to preview what you will earn.";
 
     if (pop) { popEgg(previewEgg); }
   }
@@ -1131,47 +1131,9 @@
     el.classList.add("show");
   }
 
-  createForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var name = document.getElementById("cName").value.trim();
-    var handle = cleanHandle(document.getElementById("cInsta").value);
-    var email = document.getElementById("cEmail").value.trim();
-    var pw = document.getElementById("cPassword").value;
-    if (!name) return showAuthError(createError, "Please enter your name.");
-    if (!validHandle(handle)) return showAuthError(createError, "Please enter your Instagram username \u2014 letters, numbers, dots and underscores only.");
-    if (!validEmail(email)) return showAuthError(createError, "Please enter a valid email address.");
-    if (pw.length < 6) return showAuthError(createError, "Password needs at least 6 characters.");
-    sessionAccount = { name: name, handle: handle, email: email.toLowerCase(), pwHash: hashPw(pw) };
-    document.getElementById("cPassword").value = "";
-    finishAuth({ name: name, handle: handle, email: email });
-  });
-
-  loginForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    var id = document.getElementById("lId").value.trim();
-    var pw = document.getElementById("lPassword").value;
-    if (!id) return showAuthError(loginError, "Please enter your email or Instagram username.");
-    if (pw.length < 6) return showAuthError(loginError, "Password needs at least 6 characters.");
-    var handle = cleanHandle(id);
-    if (sessionAccount &&
-        (id.toLowerCase() === sessionAccount.email || handle.toLowerCase() === sessionAccount.handle.toLowerCase())) {
-      if (hashPw(pw) !== sessionAccount.pwHash) {
-        return showAuthError(loginError, "That password doesn\u2019t match the account created in this visit. Try again.");
-      }
-      document.getElementById("lPassword").value = "";
-      return finishAuth({ name: sessionAccount.name, handle: sessionAccount.handle, email: sessionAccount.email });
-    }
-    document.getElementById("lPassword").value = "";
-    if (id.indexOf("@") > 0 && validEmail(id)) {
-      var pretty = id.split("@")[0].replace(/[._-]+/g, " ").trim();
-      pretty = pretty ? pretty.charAt(0).toUpperCase() + pretty.slice(1) : "Your profile";
-      finishAuth({ name: pretty, handle: "", email: id });
-    } else if (validHandle(handle)) {
-      finishAuth({ name: handle, handle: handle, email: "" });
-    } else {
-      showAuthError(loginError, "Please enter a valid email or Instagram username.");
-    }
-  });
+  /* Create Account / Log in submit is handled by the Supabase script below.
+     The old visit-only handlers were removed: they ran first, cleared the
+     password and let any password in. */
 
   document.getElementById("logoutBtn").addEventListener("click", function(){
     currentUser = null;
@@ -1220,36 +1182,36 @@
   var form=document.getElementById('createForm');
   if(form){
     form.addEventListener('submit',function(ev){
-      ev.preventDefault(); ev.stopPropagation();
+      ev.preventDefault(); ev.stopImmediatePropagation();
       var name=(document.getElementById('cName')||{}).value.trim();
       var insta=((document.getElementById('cInsta')||{}).value||'').trim().replace(/^@/,'');
       var email=(document.getElementById('cEmail')||{}).value.trim();
-      var pw=(document.getElementById('cPassword')||{}).value||'';
+      var pwEl=document.getElementById('cPassword'); var pw=(pwEl||{}).value||''; if(pwEl) pwEl.value=''; var ce=document.getElementById('createError'); if(ce){ce.textContent=''; ce.classList.remove('show');}
       if(!name||!insta||!email||pw.length<6){showErr('createError','Please fill name, Instagram ID, email and a password of at least 6 characters.'); return;}
-      if(insta.indexOf('@')>-1){showErr('createError','Instagram ID field-il email idanda — @username mathram idu.'); return;}
+      if(insta.indexOf('@')>-1){showErr('createError','Enter only your Instagram username, not your email.'); return;}
       fetch(SUPABASE_URL+'/auth/v1/signup',{
         method:'POST',
         headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
         body:JSON.stringify({email:email,password:pw,data:{name:name,instagram_id:insta}})
       }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});}).then(function(res){
-        if(!res.ok){showErr('createError',(res.d&&res.d.msg)||'Account undakkan pattiyilla. Email already use cheythittundo ennu nokku.'); return;}
+        if(!res.ok){showErr('createError',(res.d&&res.d.msg)||'Could not create your account. This email may already be in use.'); return;} if(res.d&&res.d.identities&&res.d.identities.length===0){showErr('createError','An account with this email already exists. Please log in.'); return;}
         fetch(SUPABASE_URL+'/rest/v1/egg_users',{
           method:'POST',
           headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
           body:JSON.stringify({name:name,email:email,instagram_id:insta})
         }).catch(function(){});
         if(res.d&&res.d.access_token){setLoggedIn(name,insta,email);}
-        else{showErr('createError','Account ready. Email-il confirmation link vannittundu, athu click cheythittu Log in cheyyu.');}
-      }).catch(function(){showErr('createError','Network error. Veendum try cheyyu.');});
+        else{showErr('createError','Account created. Please check your email and click the confirmation link, then log in.');}
+      }).catch(function(){showErr('createError','Network error. Please try again.');});
     },true);
   }
   var login=document.getElementById('loginForm');
   if(login){
     login.addEventListener('submit',function(ev){
-      ev.preventDefault(); ev.stopPropagation();
+      ev.preventDefault(); ev.stopImmediatePropagation();
       var email=(document.getElementById('lId')||{}).value.trim();
-      var pw=(document.getElementById('lPassword')||{}).value||'';
-      if(email.indexOf('@')<0){showErr('loginError','Log in cheyyan email idu.'); return;}
+      var pwEl=document.getElementById('lPassword'); var pw=(pwEl||{}).value||''; if(pwEl) pwEl.value=''; var le=document.getElementById('loginError'); if(le){le.textContent=''; le.classList.remove('show');}
+      if(email.indexOf('@')<0){showErr('loginError','Please enter your email to log in.'); return;} if(pw.length<6){showErr('loginError','Wrong email or password.'); return;}
       fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{
         method:'POST',
         headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
@@ -1258,10 +1220,10 @@
         if(!res.ok||!res.d.access_token){showErr('loginError','Wrong email or password.'); return;}
         var meta=(res.d.user&&res.d.user.user_metadata)||{};
         setLoggedIn(meta.name||'',meta.instagram_id||'',email);
-      }).catch(function(){showErr('loginError','Network error. Veendum try cheyyu.');});
+      }).catch(function(){showErr('loginError','Network error. Please try again.');});
     },true);
   }
-  fetch(SUPABASE_URL+'/rest/v1/egg_users?select=instagram_id,points&order=points.desc&limit=20',{
+  fetch(SUPABASE_URL+'/rest/v1/egg_users?select=instagram_id,points&points=gt.0&order=points.desc&limit=20',{
     headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}
   }).then(function(r){return r.ok?r.json():[];}).then(function(rows){
     if(!rows||!rows.length) return;
