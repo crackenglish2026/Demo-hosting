@@ -996,10 +996,8 @@
 
     profileName.textContent = name || "Your profile";
     profileHandle.textContent = handleText;
-    profilePoints.textContent = pts.toLocaleString("en-US");
-    profilePointsSub.textContent = shown
-      ? "for " + fmt(shown) + " \u00b7 $1 = 100 points \u00b7 buy more to stay on top"
-      : "$1 = 100 points \u00b7 whoever buys more stays on top of the leaderboard";
+    profilePoints.textContent = "0";
+    profilePointsSub.textContent = "Points are added after payment \u00b7 $1 = 100 points";
 
     spotAvatar.textContent = handle ? handle.charAt(0).toUpperCase() : "?";
     spotHandle.textContent = handleText;
@@ -1189,6 +1187,51 @@
 
   render();
   updateLive(false);
+})();
+</script>
+
+<script>
+// THE EGG PROJECT — Supabase connection (register + leaderboard)
+(function(){
+  var SUPABASE_URL='https://hgnikhiovdtwxjgetgpk.supabase.co';
+  var SUPABASE_KEY='sb_publishable_wmKMidaDzce7uadoWTyG9w_EXzWAKEl';
+  var note=document.querySelector('.auth-note');
+  if(note) note.textContent='Your account is saved securely. Your email stays private — only your Instagram ID and points appear on the leaderboard.';
+  var form=document.getElementById('createForm');
+  if(form){
+    form.addEventListener('submit',function(){
+      var name=(document.getElementById('cName')||{}).value||'';
+      var insta=((document.getElementById('cInsta')||{}).value||'').replace(/^@/,'');
+      var email=(document.getElementById('cEmail')||{}).value||'';
+      if(!name||!insta||!email) return;
+      fetch(SUPABASE_URL+'/rest/v1/egg_users',{
+        method:'POST',
+        headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+        body:JSON.stringify({name:name,email:email,instagram_id:insta})
+      }).catch(function(){});
+    },true);
+  }
+  fetch(SUPABASE_URL+'/rest/v1/egg_users?select=instagram_id,points&order=points.desc&limit=20',{
+    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}
+  }).then(function(r){return r.ok?r.json():[];}).then(function(rows){
+    if(!rows||!rows.length) return;
+    var board=document.querySelector('#leaderboard .board');
+    if(!board) return;
+    var h=board.querySelector('h3'); if(h) h.textContent='Top egg buyers';
+    var p=h?h.nextElementSibling:null;
+    if(p){
+      var list=document.createElement('div');
+      list.style.cssText='display:grid;gap:10px;margin:14px 0;text-align:left';
+      rows.forEach(function(row,i){
+        var item=document.createElement('div');
+        item.style.cssText='display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border:1px solid #eee3c8;border-radius:14px;background:#fffdf6;font-weight:800';
+        var left=document.createElement('span'); left.textContent=(i+1)+'. @'+row.instagram_id;
+        var right=document.createElement('span'); right.textContent=Number(row.points||0).toLocaleString()+' points';
+        item.appendChild(left); item.appendChild(right); list.appendChild(item);
+      });
+      p.replaceWith(list);
+    }
+  }).catch(function(){});
 })();
 </script>
 </body>
