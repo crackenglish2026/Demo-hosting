@@ -1,0 +1,1195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Join THE EGG PROJECT from $1 and get your Instagram page featured in our next Reel, so more people discover you." />
+<link rel="icon" href="data:," />
+<title>THE EGG PROJECT — Your Egg. Your Story.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#ffffff; --ink:#0c0c0d; --muted:#5f6066; --faint:#9a9ba1;
+    --line:#ececef; --soft:#fafaf8; --gold:#c9971c; --gold-deep:#9a6b08;
+    --gold-soft:#fdf6e0; --gold-line:#f0dfae; --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  h1,h2,h3{font-family:"Sora","Manrope",sans-serif;margin:0;letter-spacing:-.02em}
+  p{margin:0} a{color:inherit} button{font:inherit;cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  @media(min-width:761px){.wrap{padding:0 32px}}
+
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Sora",sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-decoration:none;min-height:44px}
+  .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+  .follow-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-weight:800;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
+  .follow-btn:hover{background:var(--ink);color:#fff}
+  .follow-btn svg{width:17px;height:17px;flex:none}
+
+  .hero{padding:40px 0 10px;text-align:center}
+  @media(min-width:900px){.hero{padding:64px 0 20px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--gold-line);background:var(--gold-soft);border-radius:999px;font-size:13px;font-weight:800;color:var(--gold-deep)}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  h1{font-size:clamp(46px,11vw,92px);line-height:.98;font-weight:800;margin-top:22px}
+  h1 .gold{background:linear-gradient(100deg,#a8740a,#e9b93c 45%,#d9a521 65%,#b9820e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gold-rule{width:72px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--gold),#f0cf6e);margin:28px auto 0}
+  .hero-sub{margin:22px auto 0;max-width:540px;font-size:18px;line-height:1.55;color:var(--muted);font-weight:500}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 28px;border:none;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:16px;text-decoration:none;transition:transform .15s,background .2s}
+  .btn-primary:hover{background:#26262a} .btn-primary:active{transform:scale(.98)} .btn-primary svg{width:18px;height:18px}
+  .egg-stage{position:relative;width:min(420px,88vw);aspect-ratio:1;margin:36px auto 4px;display:grid;place-items:center}
+  .egg-stage::before{content:"";position:absolute;inset:0;border:1.5px dashed var(--gold-line);border-radius:50%}
+  .egg-stage::after{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.22),rgba(245,197,66,0) 68%)}
+  .hero-egg{position:relative;z-index:1;width:57%;aspect-ratio:.78;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;overflow:hidden;
+    background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.65),rgba(255,255,255,0) 42%),linear-gradient(150deg,#fffdf6 0%,#fdf6de 30%,#f8e9bf 58%,#f0d99e 82%,#e6c887 100%);
+    box-shadow:inset -16px -22px 40px rgba(196,154,74,.18),inset 12px 18px 34px rgba(255,255,255,.75),inset 0 0 0 1px rgba(230,200,135,.45);
+    animation:eggFloat 4.2s ease-in-out infinite}
+  .egg-shadow{position:absolute;z-index:0;left:50%;bottom:12%;width:46%;height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(201,151,28,.28),rgba(201,151,28,0) 70%);filter:blur(4px)}
+  .btn-ghost{display:inline-flex;align-items:center;gap:9px;min-height:54px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:16px;text-decoration:none;transition:border-color .2s}
+  .btn-ghost:hover{border-color:var(--ink)} .btn-ghost svg{width:18px;height:18px}
+  .hero-note{margin-top:16px;font-size:13.5px;color:var(--faint);font-weight:600}
+
+  /* one shine line only, low opacity */
+  .egg-shine{position:absolute;left:27%;top:13%;width:7px;height:46%;border-radius:999px;pointer-events:none;opacity:.38;
+    background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.95) 32%,rgba(255,255,255,.7) 68%,rgba(255,255,255,0));
+    transform:rotate(14deg);filter:blur(1.5px)}
+  @keyframes eggFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+  section{padding:56px 0 0}
+  section[id]{scroll-margin-top:76px}
+  .sec-head{max-width:640px} .sec-head.center{margin:0 auto;text-align:center}
+  h2{font-size:clamp(28px,6vw,40px);font-weight:800;line-height:1.1}
+  .sec-sub{margin-top:10px;color:var(--muted);font-size:16.5px;line-height:1.55;font-weight:500}
+
+  .steps{display:grid;gap:14px;margin-top:30px}
+  @media(min-width:761px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
+  .step-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-deep);font-family:"Sora",sans-serif;font-weight:800;font-size:16px}
+  .step h3{font-size:17px;margin-top:16px}
+  .step p{margin-top:7px;color:var(--muted);font-size:15px;line-height:1.55;font-weight:500}
+
+  /* price options */
+  .picker{margin-top:28px;border:1px solid var(--line);border-radius:24px;padding:24px 20px;background:var(--soft)}
+  @media(min-width:761px){.picker{padding:32px}}
+  .price-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:761px){.price-grid{grid-template-columns:repeat(3,1fr)}}
+  .price-btn{min-height:84px;border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:14px 10px;text-align:center;transition:border-color .15s,background .15s,transform .1s}
+  .price-btn:active{transform:scale(.98)}
+  .price-btn .amt{display:block;font-family:"Sora",sans-serif;font-weight:800;font-size:28px;letter-spacing:-.02em}
+  .price-btn .lbl{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--faint)}
+  .price-btn[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft);box-shadow:0 0 0 3px rgba(245,197,66,.25)}
+  .price-btn[aria-pressed="true"] .amt{color:var(--gold-deep)}
+  .custom-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:18px}
+  .custom-field{flex:1 1 200px}
+  label.f-label{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
+  .input-wrap{position:relative}
+  .input-wrap .currency{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:800;color:var(--faint);pointer-events:none}
+  input[type="text"],input[type="number"],input[type="email"],input[type="password"],textarea{width:100%;min-height:52px;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:16px;font-weight:600;background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+  input[type="number"]{padding-left:36px}
+  textarea{min-height:104px;resize:vertical;line-height:1.5}
+  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,197,66,.22)}
+  input::placeholder,textarea::placeholder{color:var(--faint);font-weight:500}
+  .hint{margin-top:8px;font-size:13.5px;color:var(--muted);font-weight:600}
+  .hint.error{color:#b42318}
+  .picker-summary{flex:1 1 220px;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--gold-line);border-radius:14px;padding:13px 16px;min-height:52px}
+  .picker-summary .sel-dot{width:12px;height:12px;border-radius:50%;background:var(--gold);flex:none}
+  .picker-summary strong{font-family:"Sora",sans-serif;font-size:17px;display:block;line-height:1.25}
+  .picker-summary span{font-size:13px;color:var(--muted);font-weight:600}
+
+  .form-card{margin-top:30px;border:1px solid var(--line);border-radius:24px;padding:26px 22px;background:#fff;transition:border-color .3s,box-shadow .3s}
+  .form-card.flash{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,197,66,.28)}
+  @media(min-width:761px){.form-card{padding:36px}}
+  .form-grid{display:grid;gap:18px}
+  @media(min-width:761px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .full{grid-column:1/-1}}
+  .consent{display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);cursor:pointer;font-size:14.5px;line-height:1.55;font-weight:600;color:#33343a}
+  .consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--gold-deep);cursor:pointer}
+  .pay-soon{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;border:1.5px dashed var(--gold-line);background:var(--gold-soft);font-size:14.5px;line-height:1.55;font-weight:600;color:#5c4708}
+  .pay-soon svg{width:20px;height:20px;flex:none;margin-top:1px;color:var(--gold-deep)}
+  .pay-soon strong{font-family:"Sora",sans-serif}
+  .submit-btn{width:100%;min-height:58px;border:none;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .2s,transform .15s}
+  .submit-btn:hover{background:#26262a} .submit-btn:active{transform:scale(.99)} .submit-btn svg{width:19px;height:19px}
+  .form-error{display:none;padding:14px 16px;border-radius:14px;background:#fef3f2;border:1px solid #f5c6c0;color:#8a271c;font-weight:700;font-size:14.5px;line-height:1.5}
+  .form-error.show{display:block}
+
+  .result{display:none;margin-top:22px;border:1.5px solid var(--gold);background:var(--gold-soft);border-radius:20px;padding:24px 20px}
+  .result.show{display:block;animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .result h3{font-size:20px}
+  .result>p{margin-top:8px;color:#5c4708;font-size:15px;line-height:1.6;font-weight:600}
+  .summary-box{margin-top:16px;background:#fff;border:1px solid var(--gold-line);border-radius:14px;padding:18px;font-size:15.5px;line-height:1.75;font-weight:600;white-space:pre-wrap;word-break:break-word}
+  .result-actions{display:grid;gap:12px;margin-top:16px}
+  @media(min-width:761px){.result-actions{grid-template-columns:1fr 1fr}}
+  .copy-btn{min-height:54px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .2s,color .2s}
+  .copy-btn:hover{background:var(--ink);color:#fff} .copy-btn svg{width:18px;height:18px}
+  .ig-btn{min-height:54px;border-radius:999px;border:none;color:#fff;font-weight:800;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(45deg,#f09433,#e6683c 30%,#dc2743 55%,#cc2366 75%,#bc1888);transition:transform .15s,filter .2s}
+  .ig-btn:hover{filter:brightness(1.06)} .ig-btn:active{transform:scale(.99)} .ig-btn svg{width:19px;height:19px}
+
+  .board{margin-top:30px;border:1px solid var(--line);border-radius:24px;padding:34px 22px 28px;background:var(--soft);text-align:center}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin-bottom:26px}
+  .pod{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .pod .rank{width:52px;height:52px;border-radius:50%;border:2px dashed #d8d8de;background:#fff;display:grid;place-items:center;font-family:"Sora",sans-serif;font-weight:800;color:var(--faint);font-size:17px}
+  .pod.first .rank{width:64px;height:64px;border-color:var(--gold-line);color:var(--gold-deep);font-size:20px}
+  .pod .bar{width:74px;border-radius:10px 10px 0 0;background:#eeeef1}
+  .pod.first .bar{height:64px;background:linear-gradient(180deg,#f7dd8f,#eec95c)}
+  .pod.second .bar{height:44px} .pod.third .bar{height:30px}
+  .board h3{font-size:21px}
+  .board p{margin:9px auto 0;max-width:420px;color:var(--muted);font-size:15.5px;line-height:1.6;font-weight:500}
+  .board .btn-primary{margin-top:22px}
+  .pod-label{font-size:12px;font-weight:800;color:var(--faint);letter-spacing:.04em}
+  .your-spot{margin:24px auto 0;max-width:560px;display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid var(--gold-line);border-radius:18px;padding:16px 18px}
+  .your-spot .spot-avatar{width:50px;height:50px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#f0cf6e,#d9a521);color:#241a02;font-family:"Sora",sans-serif;font-weight:800;font-size:19px}
+  .your-spot .spot-main{flex:1;min-width:0}
+  .your-spot .spot-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+  .your-spot strong{display:block;font-family:"Sora",sans-serif;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .your-spot .spot-sub{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.4}
+  .your-spot .spot-pts{text-align:right;flex:none}
+  .your-spot .spot-pts strong{font-size:21px;color:var(--gold-deep)}
+  .your-spot .spot-pts span{display:block;font-size:11.5px;font-weight:800;color:var(--faint)}
+  @media(max-width:520px){.your-spot{flex-wrap:wrap}.your-spot .spot-pts{text-align:left}}
+
+  .rules{display:grid;gap:14px;margin-top:30px}
+  @media(min-width:761px){.rules{grid-template-columns:1fr 1fr}}
+  .rule{display:flex;gap:14px;border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff}
+  .rule .ricon{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--gold-deep)}
+  .rule .ricon svg{width:20px;height:20px}
+  .rule h3{font-size:16px}
+  .rule p{margin-top:5px;color:var(--muted);font-size:14.5px;line-height:1.55;font-weight:500}
+
+  .policies{margin-top:30px;border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;font-family:"Sora",sans-serif;font-weight:700;font-size:16.5px;list-style:none;padding:6px 2px}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{width:20px;height:20px;flex:none;color:var(--faint);transition:transform .25s}
+  details[open] summary .chev{transform:rotate(180deg)}
+  details .body{padding:0 2px 22px;color:var(--muted);font-size:15px;line-height:1.7;font-weight:500;max-width:760px}
+  details .body p+p{margin-top:10px}
+
+  .final{margin-top:64px;border-radius:28px;background:var(--ink);color:#fff;text-align:center;padding:56px 24px;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,66,.3),rgba(245,197,66,0) 68%);pointer-events:none}
+  .final .gold-rule{margin-top:0;margin-bottom:24px;position:relative}
+  .final h2{position:relative}
+  .final p{position:relative;margin:14px auto 0;max-width:440px;color:#c9c9cf;font-size:16.5px;line-height:1.6;font-weight:500}
+  .final .ig-btn{position:relative;margin-top:28px;padding:0 32px}
+  footer{padding:38px 0 30px;text-align:center;color:var(--faint);font-size:14px;font-weight:600;line-height:1.7}
+  footer a{color:var(--muted);font-weight:800;text-decoration:none;display:inline-block;padding:6px 4px}
+  footer a:hover{color:var(--ink)}
+
+  /* hamburger + drawer menu */
+  .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;border:1.5px solid var(--line);border-radius:12px;background:#fff;flex:none;transition:border-color .2s}
+  .menu-btn:hover{border-color:var(--ink)}
+  .menu-btn span{display:block;height:2.5px;border-radius:999px;background:var(--ink)}
+  .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+  .drawer-overlay{position:fixed;inset:0;z-index:60;background:rgba(12,12,13,.45);opacity:0;transition:opacity .25s}
+  .drawer-overlay.show{opacity:1}
+  .drawer{position:fixed;top:0;left:0;bottom:0;z-index:61;width:min(330px,88vw);background:#fff;box-shadow:24px 0 60px rgba(0,0,0,.18);transform:translateX(-105%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s;padding:18px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));overflow-y:auto}
+  .drawer.open{transform:none;visibility:visible;transition:transform .3s ease}
+  @media(max-width:420px){.brand{font-size:13px;letter-spacing:.04em}.follow-btn{padding:0 13px;font-size:13.5px}.topbar-left{gap:9px}}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+  .drawer-title{font-family:"Sora",sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em}
+  .drawer-close{width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;display:grid;place-items:center}
+  .drawer-close svg{width:18px;height:18px}
+  .profile-card{display:flex;align-items:center;gap:14px;margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--soft)}
+  .profile-avatar{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--gold-soft);border:1px solid var(--gold-line)}
+  .mini-egg{width:22px;aspect-ratio:.78;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:linear-gradient(150deg,#fffdf6,#f8e9bf 60%,#e6c887);box-shadow:inset 0 0 0 1px rgba(230,200,135,.6)}
+  .profile-card strong{display:block;font-family:"Sora",sans-serif;font-size:16.5px;line-height:1.25;word-break:break-word}
+  .profile-card span{display:block;margin-top:2px;color:var(--muted);font-size:13.5px;font-weight:700;word-break:break-all}
+  .points-card{margin-top:12px;padding:18px;border-radius:18px;background:linear-gradient(140deg,#fdf6e0,#f8e9bf);border:1px solid var(--gold-line);text-align:center}
+  .points-label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+  .points-card strong{display:block;margin-top:4px;font-family:"Sora",sans-serif;font-size:40px;line-height:1;color:var(--gold-deep)}
+  .points-card .points-sub{display:block;margin-top:7px;font-size:13px;font-weight:700;color:#7a5c10;line-height:1.45}
+  .drawer-nav{margin-top:18px;display:grid;gap:4px}
+  .drawer-nav a{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 12px;border-radius:14px;text-decoration:none;font-weight:800;font-size:16px;transition:background .15s}
+  .drawer-nav a:hover{background:var(--soft)}
+  .drawer-nav a svg{width:20px;height:20px;flex:none;color:var(--gold-deep)}
+  .drawer-nav a small{display:block;font-size:12.5px;font-weight:700;color:var(--faint)}
+  .drawer-note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--muted);font-weight:600}
+
+  /* live amount + handle pills in the hero */
+  .hero-live{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px;min-height:36px}
+  .live-pill{display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--gold-line);background:var(--gold-soft);font-family:"Sora",sans-serif;font-weight:800;font-size:15px;color:var(--gold-deep);max-width:88vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .live-pill.handle{background:#fff;border-color:var(--line);color:var(--ink)}
+  .preview-wrap{margin-top:28px;display:grid;gap:16px;justify-items:center}
+  .preview-phone{width:min(320px,88vw);border:1.5px solid var(--line);border-radius:32px;padding:26px 22px 24px;background:linear-gradient(180deg,#fff,#fffdf4);box-shadow:0 24px 50px rgba(201,151,28,.14);text-align:center}
+  .preview-top{font-family:"Sora",sans-serif;font-weight:800;font-size:12px;letter-spacing:.14em;color:var(--faint)}
+  .preview-egg{position:relative;width:118px;aspect-ratio:.78;margin:20px auto 4px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;overflow:hidden;
+    background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.65),rgba(255,255,255,0) 42%),linear-gradient(150deg,#fffdf6 0%,#fdf6de 30%,#f8e9bf 58%,#f0d99e 82%,#e6c887 100%);
+    box-shadow:inset -10px -14px 26px rgba(196,154,74,.18),inset 8px 12px 22px rgba(255,255,255,.75),inset 0 0 0 1px rgba(230,200,135,.45),0 16px 30px rgba(201,151,28,.18);
+    animation:eggFloat 4.2s ease-in-out infinite}
+  .preview-amount{margin-top:14px;font-family:"Sora",sans-serif;font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.02em}
+  .preview-handle{margin-top:6px;font-weight:800;font-size:17px;color:var(--gold-deep);word-break:break-all;line-height:1.3}
+  .preview-message{margin-top:8px;color:var(--muted);font-size:14.5px;line-height:1.5;font-weight:600;word-break:break-word;min-height:22px}
+  .preview-points{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 14px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:800;font-size:13.5px;color:var(--gold-deep)}
+  .preview-caption{max-width:420px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.55;font-weight:600}
+  .preview-caption strong{color:var(--ink)}
+  @keyframes eggPop{0%{scale:1}40%{scale:1.07}100%{scale:1}}
+  .preview-egg.pop{animation:eggFloat 4.2s ease-in-out infinite,eggPop .35s ease}
+  .info-grid{display:grid;gap:14px;margin-top:30px}
+  @media(min-width:761px){.info-grid{grid-template-columns:1fr 1fr}}
+  .info-card{border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;background:#fff}
+  .info-card h3{font-size:19px}
+  .info-card p{margin-top:9px;color:var(--muted);font-size:15px;line-height:1.65;font-weight:500}
+  .info-card .ig-btn{margin-top:18px;padding:0 26px}
+
+
+  /* create account + log in */
+  [hidden]{display:none!important}
+  .topbar-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .login-btn{min-height:44px;padding:0 8px;border:none;background:none;font-weight:800;font-size:14.5px;color:var(--ink);white-space:nowrap}
+  .login-btn:hover{color:var(--gold-deep)}
+  .create-btn{min-height:44px;padding:0 17px;border:none;border-radius:999px;background:linear-gradient(100deg,#d9a521,#f0cf6e 55%,#e9b93c);color:#241a02;font-weight:800;font-size:14.5px;white-space:nowrap;box-shadow:0 8px 20px rgba(217,165,33,.32);transition:transform .15s}
+  .create-btn:active{transform:scale(.98)}
+  .user-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px 0 6px;border:1.5px solid var(--gold-line);border-radius:999px;background:var(--gold-soft);font-weight:800;font-size:14.5px;max-width:170px}
+  .user-chip .chip-avatar{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#f0cf6e,#d9a521);color:#241a02;font-family:"Sora",sans-serif;font-size:14px}
+  .user-chip .chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(max-width:899px){.follow-btn{display:none}}
+  @media(max-width:460px){.brand{font-size:12px;letter-spacing:.03em}.create-btn{padding:0 13px;font-size:13.5px}.login-btn{padding:0 4px;font-size:13.5px}.topbar-actions{gap:5px}}
+  .get-egg-btn{display:flex;align-items:center;justify-content:center;width:min(520px,100%);min-height:60px;margin:22px auto 0;padding:0 28px;border-radius:999px;background:linear-gradient(100deg,#d9a521,#f0cf6e 55%,#e9b93c);color:#241a02;font-family:"Sora","Manrope",sans-serif;font-weight:800;font-size:17px;letter-spacing:.06em;text-decoration:none;box-shadow:0 12px 28px rgba(217,165,33,.35);transition:transform .15s,box-shadow .2s}
+  .get-egg-btn:hover{box-shadow:0 16px 34px rgba(217,165,33,.42)}
+  .get-egg-btn:active{transform:scale(.98)}
+  .hero-auth{margin-top:10px;font-size:14.5px;color:var(--muted);font-weight:600}
+  .hero-auth button{border:none;background:none;padding:10px 3px;min-height:44px;font-weight:800;color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px}
+  .drawer-auth{display:grid;gap:10px;margin-top:14px}
+  .drawer-auth .create-btn{width:100%;min-height:52px;font-size:16px}
+  .login-outline{width:100%;min-height:52px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-weight:800;font-size:16px;transition:background .2s,color .2s}
+  .login-outline:hover{background:var(--ink);color:#fff}
+  .auth-status{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--gold-line);font-weight:800;font-size:14.5px;color:#5c4708;line-height:1.45;word-break:break-word}
+  .auth-status .dot{width:9px;height:9px;flex:none;border-radius:50%;background:#1a9e54}
+  .auth-overlay{position:fixed;inset:0;z-index:70;background:rgba(12,12,13,.5);display:grid;place-items:center;padding:16px;overflow-y:auto}
+  .auth-card{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fff;border-radius:26px;padding:26px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 30px 70px rgba(0,0,0,.28);animation:rise .35s ease both}
+  .auth-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .auth-egg{width:34px;aspect-ratio:.78;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;background:linear-gradient(150deg,#fffdf6,#f8e9bf 60%,#e6c887);box-shadow:inset 0 0 0 1px rgba(230,200,135,.6);margin-bottom:12px}
+  .auth-card h2{font-size:27px}
+  .auth-sub{margin-top:7px;color:var(--muted);font-size:14.5px;line-height:1.55;font-weight:600}
+  .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;margin-top:20px}
+  .auth-tab{min-height:46px;border:none;border-radius:999px;background:transparent;font-weight:800;font-size:15px;color:var(--muted);transition:background .2s,color .2s}
+  .auth-tab[aria-selected="true"]{background:var(--ink);color:#fff}
+  .auth-form{display:grid;gap:15px;margin-top:20px}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-right:54px}
+  .pw-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:none;border-radius:10px;background:transparent;display:grid;place-items:center;color:var(--faint)}
+  .pw-toggle svg{width:20px;height:20px}
+  .auth-error{display:none;padding:13px 15px;border-radius:14px;background:#fef3f2;border:1px solid #f5c6c0;color:#8a271c;font-weight:700;font-size:14px;line-height:1.5}
+  .auth-error.show{display:block}
+  .auth-submit{width:100%;min-height:56px;border:none;border-radius:999px;background:linear-gradient(100deg,#d9a521,#f0cf6e 55%,#e9b93c);color:#241a02;font-weight:800;font-size:16.5px;box-shadow:0 10px 24px rgba(217,165,33,.32);transition:transform .15s}
+  .auth-submit:active{transform:scale(.99)}
+  .auth-switch{text-align:center;font-size:14.5px;color:var(--muted);font-weight:600}
+  .auth-switch button{border:none;background:none;padding:10px 3px;min-height:44px;font-weight:800;color:var(--gold-deep);text-decoration:underline;text-underline-offset:3px}
+  .auth-note{margin-top:4px;padding:13px 15px;border-radius:14px;border:1.5px dashed var(--gold-line);background:var(--gold-soft);font-size:13.5px;line-height:1.55;font-weight:600;color:#5c4708;text-align:center}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.result.show{animation:none}.preview-egg{animation:none}.preview-egg.pop{animation:none}.hero-egg{animation:none}.drawer,.drawer-overlay{transition:none}.auth-card{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="topbar-left">
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu — profile, points, about and contact" aria-expanded="false" aria-controls="drawer">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <a class="brand" href="#top" aria-label="The Egg Project — back to top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        THE EGG PROJECT
+      </a>
+    </div>
+    <div class="topbar-actions">
+      <a class="follow-btn" href="https://www.instagram.com/crackenglish2027/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        Follow
+      </a>
+      <button type="button" class="login-btn" id="topLoginBtn" data-open-auth="login">Log in</button>
+      <button type="button" class="create-btn" id="topCreateBtn" data-open-auth="create">Create account</button>
+      <button type="button" class="user-chip" id="userChip" hidden aria-label="Open your profile and points">
+        <span class="chip-avatar" id="chipAvatar" aria-hidden="true">E</span>
+        <span class="chip-name" id="chipName">Profile</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu">
+  <div class="drawer-head">
+    <span class="drawer-title">MENU</span>
+    <button type="button" class="drawer-close" id="drawerClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar" aria-hidden="true"><span class="mini-egg"></span></div>
+    <div>
+      <strong id="profileName">Your profile</strong>
+      <span id="profileHandle">@yourusername</span>
+    </div>
+  </div>
+
+  <div class="points-card">
+    <span class="points-label">Your points</span>
+    <strong id="profilePoints">0</strong>
+    <span class="points-sub" id="profilePointsSub">$1 = 100 points · whoever buys more stays on top of the leaderboard</span>
+  </div>
+
+  <div class="drawer-auth" id="drawerAuthOut">
+    <button type="button" class="create-btn" data-open-auth="create">Create account</button>
+    <button type="button" class="login-outline" data-open-auth="login">Log in</button>
+  </div>
+  <div class="drawer-auth" id="drawerAuthIn" hidden>
+    <p class="auth-status"><span class="dot" aria-hidden="true"></span><span id="authStatusText">Logged in</span></p>
+    <button type="button" class="login-outline" id="logoutBtn">Log out</button>
+  </div>
+
+  <nav class="drawer-nav" aria-label="Site">
+    <a href="#join" data-close-drawer>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+      <span>My profile<small>Your name, Instagram &amp; points</small></span>
+    </a>
+    <a href="#leaderboard" data-close-drawer>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
+      <span>Leaderboard<small>Ranked by points — buy more, stay on top</small></span>
+    </a>
+    <a href="#about" data-close-drawer>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></svg>
+      <span>About us<small>What THE EGG PROJECT is</small></span>
+    </a>
+    <a href="#contact" data-close-drawer>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+      <span>Contact us<small>Message us on Instagram</small></span>
+    </a>
+  </nav>
+
+  <p class="drawer-note">Whoever buys an egg is added to the leaderboard by their points. Buy more, earn more points, and stay on top.</p>
+</aside>
+
+<main id="top" class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>THE EGG PROJECT</span>
+    <h1>YOUR EGG.<br /><span class="gold">YOUR STORY.</span></h1>
+    <div class="egg-stage" aria-hidden="true">
+      <span class="egg-shadow"></span>
+      <div class="hero-egg"><span class="egg-shine"></span></div>
+    </div>
+    <div class="hero-live" aria-hidden="true">
+      <span class="live-pill" id="heroAmount">$ —</span>
+      <span class="live-pill handle" id="heroHandle">@yourusername</span>
+    </div>
+    <a class="get-egg-btn" href="#choose">GET YOUR EGG</a>
+    <p class="hero-auth">New here? <button type="button" data-open-auth="create">Create account</button> · Already joined? <button type="button" data-open-auth="login">Log in</button></p>
+  </div>
+
+  <section aria-labelledby="how-title">
+    <div class="sec-head">
+      <h2 id="how-title">How it works</h2>
+      <p class="sec-sub">Three simple steps to get your Instagram page featured in the next Reel.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" aria-hidden="true">1</div>
+        <h3>Choose your amount</h3>
+        <p>Pick $1, $5, $10, $20, $50 or $100 — or enter your own amount from $1. Every amount features your page in the Reel.</p>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">2</div>
+        <h3>Tell us your page</h3>
+        <p>Add your name, your Instagram username and a short message. That username is the page we feature and promote in the Reel.</p>
+      </div>
+      <div class="step">
+        <div class="step-num" aria-hidden="true">3</div>
+        <h3>We make your video</h3>
+        <p>We’ll make a video with your Instagram ID and send it to your ID. That’s it — your page is featured in the Reel, so more people discover you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="choose" aria-labelledby="choose-title">
+    <div class="sec-head">
+      <h2 id="choose-title">Choose your amount</h2>
+      <p class="sec-sub">Simple price options, starting at $1. Every $1 gives you 100 points. Whoever buys an egg is added to the leaderboard by their points — buy more, earn more points, and move to the top. Pick one, or enter your own amount.</p>
+    </div>
+
+    <div class="picker">
+      <div class="price-grid" role="group" aria-label="Price options">
+        <button type="button" class="price-btn" data-amount="1" aria-pressed="false"><span class="amt">$1</span><span class="lbl">100 points</span></button>
+        <button type="button" class="price-btn" data-amount="5" aria-pressed="false"><span class="amt">$5</span><span class="lbl">500 points</span></button>
+        <button type="button" class="price-btn" data-amount="10" aria-pressed="false"><span class="amt">$10</span><span class="lbl">1,000 points</span></button>
+        <button type="button" class="price-btn" data-amount="20" aria-pressed="false"><span class="amt">$20</span><span class="lbl">2,000 points</span></button>
+        <button type="button" class="price-btn" data-amount="50" aria-pressed="false"><span class="amt">$50</span><span class="lbl">5,000 points</span></button>
+        <button type="button" class="price-btn" data-amount="100" aria-pressed="false"><span class="amt">$100</span><span class="lbl">10,000 points</span></button>
+      </div>
+
+      <div class="custom-row">
+        <div class="custom-field">
+          <label class="f-label" for="customAmount">Or enter your own amount (USD)</label>
+          <div class="input-wrap">
+            <span class="currency" aria-hidden="true">$</span>
+            <input type="number" id="customAmount" inputmode="decimal" min="1" step="any" placeholder="e.g. 7" aria-describedby="customHint" />
+          </div>
+          <p class="hint" id="customHint">Minimum $1. Any amount from $1 upwards — then press Enter to continue.</p>
+        </div>
+        <div class="picker-summary" aria-live="polite">
+          <span class="sel-dot" aria-hidden="true"></span>
+          <span>
+            <strong id="summaryPrice">Pick an amount</strong>
+            <span id="summarySub">From $1 — your page featured in the next Reel</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" aria-labelledby="join-title">
+    <div class="sec-head">
+      <h2 id="join-title">Leave your mark</h2>
+      <p class="sec-sub">Fill this in with the page you want promoted, then copy your request and send it to us on Instagram.</p>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-phone" aria-label="Live preview of how your egg will look on Instagram">
+        <div class="preview-top">THE EGG PROJECT</div>
+        <div class="preview-egg" id="previewEgg" aria-hidden="true"><span class="egg-shine"></span></div>
+        <div class="preview-amount" id="previewAmount">$ —</div>
+        <div class="preview-handle" id="previewHandle">@yourusername</div>
+        <p class="preview-message" id="previewMessage">Your message will appear here</p>
+        <span class="preview-points" id="previewPoints">0 points · $1 = 100 points</span>
+      </div>
+      <p class="preview-caption"><strong>Live preview.</strong> Type your amount, Instagram name and message below — every letter appears here straight away. This is how your egg will look on Instagram.</p>
+    </div>
+
+    <form class="form-card" id="eggForm" novalidate>
+      <div class="form-grid">
+        <div>
+          <label class="f-label" for="fName">Your name</label>
+          <input type="text" id="fName" name="name" autocomplete="name" maxlength="60" placeholder="e.g. Mohammed" required />
+        </div>
+        <div>
+          <label class="f-label" for="fInsta">Instagram username</label>
+          <input type="text" id="fInsta" name="instagram" autocomplete="off" maxlength="40" placeholder="@yourusername" required />
+        </div>
+        <div>
+          <label class="f-label" for="fAmount">Amount (USD)</label>
+          <div class="input-wrap">
+            <span class="currency" aria-hidden="true">$</span>
+            <input type="number" id="fAmount" name="amount" inputmode="decimal" min="1" step="any" placeholder="e.g. 5" required aria-describedby="amountHint" />
+          </div>
+          <p class="hint" id="amountHint">Minimum $1 — pick an amount above, or type one here.</p>
+        </div>
+        <div class="full">
+          <label class="f-label" for="fMessage">Message for the next Reel</label>
+          <textarea id="fMessage" name="message" maxlength="180" placeholder="Write a short line you want shown with your page…"></textarea>
+          <p class="hint"><span id="msgCount">0</span>/180 characters. Keep it kind — messages are reviewed before posting.</p>
+        </div>
+        <label class="consent full" for="fConsent">
+          <input type="checkbox" id="fConsent" required />
+          <span>I agree that my name, Instagram username and message may be shown in the Reel to feature and promote my page.</span>
+        </label>
+        <div class="pay-soon full" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span><strong>Payment link coming soon.</strong> No payment is taken on this page. Send your request on Instagram first — we’ll confirm the next step with you there.</span>
+        </div>
+        <div class="form-error full" id="formError" role="alert"></div>
+        <div class="full">
+          <button type="submit" class="submit-btn">
+            Create my request
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <h3>Your request is ready</h3>
+        <p>Nothing has been saved or paid yet. Copy this summary and send it to <strong>@crackenglish2027</strong> on Instagram — that’s how your spot gets confirmed.</p>
+        <div class="summary-box" id="summaryBox"></div>
+        <div class="result-actions">
+          <button type="button" class="copy-btn" id="copyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyLabel">Copy my request</span>
+          </button>
+          <a class="ig-btn" href="https://www.instagram.com/crackenglish2027/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+            Open Instagram to send it
+          </a>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section id="leaderboard" aria-labelledby="board-title">
+    <div class="sec-head center">
+      <h2 id="board-title">Leaderboard</h2>
+      <p class="sec-sub">Whoever buys an egg is added here by their points. That&rsquo;s it — buy more, earn more points, and stay on top.</p>
+    </div>
+    <div class="board">
+      <div class="podium" aria-hidden="true">
+        <div class="pod second"><span class="pod-label">2ND</span><div class="rank">2</div><div class="bar"></div></div>
+        <div class="pod first"><span class="pod-label">TOP SPOT</span><div class="rank">1</div><div class="bar"></div></div>
+        <div class="pod third"><span class="pod-label">3RD</span><div class="rank">3</div><div class="bar"></div></div>
+      </div>
+      <h3>No one here yet — be the first on the leaderboard</h3>
+      <p>The board is empty right now. Buyers will appear here with their Instagram ID and points, ranked by points — whoever buys the most stays on top.</p>
+
+      <div class="your-spot" aria-live="polite">
+        <span class="spot-avatar" id="spotAvatar" aria-hidden="true">?</span>
+        <span class="spot-main">
+          <span class="spot-kicker">Your leaderboard spot</span>
+          <strong id="spotHandle">@yourusername</strong>
+          <span class="spot-sub" id="spotSub">Pick an amount above — your points will show here live. Buy more to climb to the top.</span>
+        </span>
+        <span class="spot-pts">
+          <strong id="spotPoints">0</strong>
+          <span>POINTS</span>
+        </span>
+      </div>
+
+      <p style="margin-top:16px;font-size:13.5px">Points start counting when payment and permanent accounts open. Until then, pick an amount to preview your points and leaderboard spot.</p>
+
+
+      <p style="margin-top:22px">Already got an egg? Buy another one and your new points add to your total — whoever buys more stays on top.</p>
+      <a class="btn-primary" href="#choose">Claim the first spot — $1</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="rules-title">
+    <div class="sec-head">
+      <h2 id="rules-title">Good to know</h2>
+      <p class="sec-sub">Simple and clear, before you join.</p>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <span class="ricon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
+        <div>
+          <h3>Made for your reach</h3>
+          <p>Your amount features your Instagram page in our Reel, putting it in front of new people who can discover and follow you.</p>
+        </div>
+      </div>
+      <div class="rule">
+        <span class="ricon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 7.5c0-1.7 2.2-3 5-3s5 1.3 5 3-2 2.7-5 3.2-5 1.5-5 3.3 2.2 3 5 3 5-1.3 5-3"/></svg></span>
+        <div>
+          <h3>Points that add up</h3>
+          <p>Every $1 is 100 points, and your points keep adding up each time you buy an egg. You are ranked on the leaderboard by your total points — whoever buys more stays on top.</p>
+        </div>
+      </div>
+      <div class="rule">
+        <span class="ricon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+        <div>
+          <h3>Your page, featured</h3>
+          <p>We show your Instagram username in the Reel so viewers can find your page and follow you.</p>
+        </div>
+      </div>
+      <div class="rule">
+        <span class="ricon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-9.7-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.7 12C19.5 16.4 12 21 12 21Z"/></svg></span>
+        <div>
+          <h3>Keep it kind</h3>
+          <p>Names and messages are reviewed before posting. Anything offensive or spammy won’t be shown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="policies-title">
+    <div class="sec-head">
+      <h2 id="policies-title">Terms, privacy &amp; refunds</h2>
+    </div>
+    <div class="policies">
+      <details>
+        <summary>Terms
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </summary>
+        <div class="body">
+          <p>THE EGG PROJECT features your Instagram page in our Reel. Amounts start at $1 — choose $1, $5, $10, $20, $50 or $100, or enter your own amount from $1. Your Instagram username is displayed in the Reel so our audience can discover your page.</p>
+          <p>By sending a request you confirm the page is yours to promote and agree that your name, Instagram username and message may appear in a Reel. We may decline or edit any name or message that is offensive, misleading or spam.</p>
+          <p>Points: every $1 gives 100 points. Whoever buys an egg is added to the leaderboard ranked by their total points, and whoever buys more stays on top. Points have no cash value and cannot be transferred to another page.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Privacy
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </summary>
+        <div class="body">
+          <p>This page does not save anything you type. Your details only leave your phone when you copy your request and send it to us yourself on Instagram.</p>
+          <p>Details you send us are used only to feature your page in our content and to reply to you about it. We don’t sell your information. To have your name or message removed from future content, message @crackenglish2027 on Instagram.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Refunds
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+        </summary>
+        <div class="body">
+          <p>No payment is taken on this page — the payment link is coming soon, and any payment step will be confirmed with you on Instagram first.</p>
+          <p>Once a payment link is live: if you pay and your page is not featured as agreed, message @crackenglish2027 with your payment reference and we’ll make it right, including a refund where the feature wasn’t delivered.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="sec-head">
+      <h2 id="about-title">About us</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>THE EGG PROJECT</h3>
+        <p>THE EGG PROJECT is run by <strong>@crackenglish2027</strong> on Instagram. You choose an amount from $1, and your Instagram page is featured in our next Reel — your egg, your amount, your username and your message, shown to our audience so more people discover your page.</p>
+        <p>Every $1 gives you <strong>100 points</strong>. Your points add up every time you buy an egg, and you are added to the leaderboard by your total points — whoever buys more stays on top. See your points in the menu at the top-left.</p>
+      </div>
+      <div class="info-card" id="contact">
+        <h3>Contact us</h3>
+        <p>Questions about your egg, your points or your feature? Message us on Instagram — that’s where we confirm every request and reply to you.</p>
+        <a class="ig-btn" href="https://www.instagram.com/crackenglish2027/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+          Message @crackenglish2027
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="gold-rule" aria-hidden="true"></div>
+    <h2>Your page could be next.</h2>
+    <p>Follow along, watch the next Reel, and see which pages get featured next.</p>
+    <a class="ig-btn" href="https://www.instagram.com/crackenglish2027/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+      Follow @crackenglish2027
+    </a>
+  </div>
+
+  <footer>
+    THE EGG PROJECT · Featured in the next Reel, from $1<br />
+    <a href="https://www.instagram.com/crackenglish2027/" target="_blank" rel="noopener">@crackenglish2027 on Instagram</a>
+  </footer>
+</main>
+
+
+<div class="auth-overlay" id="authOverlay" hidden>
+  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-head">
+      <div>
+        <div class="auth-egg" aria-hidden="true"></div>
+        <h2 id="authTitle">Create your account</h2>
+        <p class="auth-sub" id="authSub">Your name, Instagram page and points — all in your profile.</p>
+      </div>
+      <button type="button" class="drawer-close" id="authClose" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+
+    <div class="auth-tabs" role="tablist" aria-label="Create account or log in">
+      <button type="button" class="auth-tab" id="tabCreate" role="tab" aria-selected="true" data-auth-tab="create">Create account</button>
+      <button type="button" class="auth-tab" id="tabLogin" role="tab" aria-selected="false" data-auth-tab="login">Log in</button>
+    </div>
+
+    <form class="auth-form" id="createForm" novalidate>
+      <div>
+        <label class="f-label" for="cName">Your name</label>
+        <input type="text" id="cName" autocomplete="name" maxlength="60" placeholder="e.g. Mohammed" required />
+      </div>
+      <div>
+        <label class="f-label" for="cInsta">Instagram username</label>
+        <input type="text" id="cInsta" autocomplete="username" maxlength="40" placeholder="@yourusername" required />
+      </div>
+      <div>
+        <label class="f-label" for="cEmail">Email</label>
+        <input type="email" id="cEmail" autocomplete="email" maxlength="80" placeholder="you@example.com" required />
+      </div>
+      <div>
+        <label class="f-label" for="cPassword">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="cPassword" autocomplete="new-password" maxlength="72" placeholder="At least 6 characters" required />
+          <button type="button" class="pw-toggle" data-pw-toggle="cPassword" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+        </div>
+      </div>
+      <div class="auth-error" id="createError" role="alert"></div>
+      <button type="submit" class="auth-submit">Create account</button>
+      <p class="auth-switch">Already have an account? <button type="button" data-auth-tab="login">Log in</button></p>
+    </form>
+
+    <form class="auth-form" id="loginForm" novalidate hidden>
+      <div>
+        <label class="f-label" for="lId">Email or Instagram username</label>
+        <input type="text" id="lId" autocomplete="username" maxlength="80" placeholder="you@example.com or @yourusername" required />
+      </div>
+      <div>
+        <label class="f-label" for="lPassword">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="lPassword" autocomplete="current-password" maxlength="72" placeholder="Your password" required />
+          <button type="button" class="pw-toggle" data-pw-toggle="lPassword" aria-label="Show password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
+        </div>
+      </div>
+      <div class="auth-error" id="loginError" role="alert"></div>
+      <button type="submit" class="auth-submit">Log in</button>
+      <p class="auth-switch">New to THE EGG PROJECT? <button type="button" data-auth-tab="create">Create account</button></p>
+    </form>
+
+    <p class="auth-note">Your profile stays active for this visit and fills in your egg form for you. Nothing is sent or saved on a server yet — permanent accounts arrive with the payment link.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var MIN = 1;
+  var amount = null; /* nothing preselected on load */
+
+  function fmt(a){ var n=Number(a); return "$" + (Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)); }
+  function pointsFor(a){ return Math.round(Number(a) * 100); } /* $1 = 100 points */
+
+
+  var summaryPrice = document.getElementById("summaryPrice");
+  var summarySub = document.getElementById("summarySub");
+  var fAmount = document.getElementById("fAmount");
+  var customAmount = document.getElementById("customAmount");
+  var customHint = document.getElementById("customHint");
+  var priceBtns = Array.prototype.slice.call(document.querySelectorAll(".price-btn"));
+  var HINT = "Minimum $1. Any amount from $1 upwards — then press Enter to continue.";
+  var joinSection = document.getElementById("join");
+  var formCard = document.getElementById("eggForm");
+  var fName = document.getElementById("fName");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* After a price is chosen, move on to the "Leave your mark" form */
+  function goToJoin(){
+    joinSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    formCard.classList.remove("flash");
+    void formCard.offsetWidth;
+    formCard.classList.add("flash");
+    setTimeout(function(){ formCard.classList.remove("flash"); }, 1600);
+    setTimeout(function(){
+      var active = document.activeElement;
+      if (!active || active === document.body || active.classList.contains("price-btn") || active === customAmount) {
+        try { fName.focus({ preventScroll: true }); } catch (err) { fName.focus(); }
+      }
+    }, reduceMotion ? 60 : 700);
+  }
+
+  function render(){
+    if (amount === null) {
+      summaryPrice.textContent = "Pick an amount";
+      summarySub.textContent = "From $1 \u00b7 $1 = 100 points in your profile";
+      if (document.activeElement !== fAmount) fAmount.value = "";
+    } else {
+      summaryPrice.textContent = fmt(amount) + " selected";
+      summarySub.textContent = pointsFor(amount).toLocaleString("en-US") + " points \u00b7 your page featured in the next Reel";
+      if (document.activeElement !== fAmount) fAmount.value = amount;
+    }
+    priceBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", amount !== null && Number(b.getAttribute("data-amount")) === amount ? "true" : "false");
+    });
+  }
+  function setAmount(a){
+    a = Number(a);
+    if (!isFinite(a) || a < MIN) return false;
+    amount = Math.round(a * 100) / 100;
+    render();
+    return true;
+  }
+
+  priceBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      customAmount.value = "";
+      customDirty = false;
+      customHint.textContent = HINT;
+      customHint.classList.remove("error");
+      setAmount(b.getAttribute("data-amount"));
+      /* brief pause so the selected price is seen, then on to the form */
+      setTimeout(goToJoin, reduceMotion ? 0 : 280);
+    });
+  });
+
+  var customDirty = false;
+  customAmount.addEventListener("input", function(){
+    customDirty = true;
+    var v = customAmount.value.trim();
+    if (v === "") { customHint.textContent = HINT; customHint.classList.remove("error"); return; }
+    if (!setAmount(v)) {
+      customHint.textContent = "Please enter at least $1.";
+      customHint.classList.add("error");
+      return;
+    }
+    customHint.textContent = HINT;
+    customHint.classList.remove("error");
+  });
+  customAmount.addEventListener("change", function(){
+    if (customAmount.value.trim() !== "" && !setAmount(customAmount.value)) {
+      customAmount.value = "";
+      customDirty = false;
+      customHint.textContent = HINT;
+      customHint.classList.remove("error");
+    }
+  });
+  /* Custom amount confirmed (Enter, or leaving the field after typing a
+     valid amount) — move on to the form. The amount stays editable there,
+     and scrolling back up to change it works as normal. */
+  customAmount.addEventListener("keydown", function(e){
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (setAmount(customAmount.value)) {
+      customDirty = false;
+      customAmount.blur();
+      goToJoin();
+    } else {
+      customHint.textContent = "Please enter at least $1.";
+      customHint.classList.add("error");
+    }
+  });
+  customAmount.addEventListener("blur", function(e){
+    if (!customDirty) return;
+    customDirty = false;
+    /* Tapping a price button instead: that click handles the scroll */
+    if (e.relatedTarget && e.relatedTarget.classList && e.relatedTarget.classList.contains("price-btn")) return;
+    if (customAmount.value.trim() !== "" && setAmount(customAmount.value)) {
+      setTimeout(goToJoin, 150);
+    }
+  });
+
+  fAmount.addEventListener("input", function(){ setAmount(fAmount.value); });
+  fAmount.addEventListener("change", function(){
+    if (!setAmount(fAmount.value)) fAmount.value = amount === null ? "" : amount;
+  });
+
+  var fMessage = document.getElementById("fMessage");
+  var msgCount = document.getElementById("msgCount");
+  fMessage.addEventListener("input", function(){ msgCount.textContent = fMessage.value.length; });
+
+  var form = document.getElementById("eggForm");
+  var formError = document.getElementById("formError");
+  var result = document.getElementById("result");
+  var summaryBox = document.getElementById("summaryBox");
+  var copyBtn = document.getElementById("copyBtn");
+  var copyLabel = document.getElementById("copyLabel");
+  var summaryText = "";
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("fName").value.trim();
+    var insta = document.getElementById("fInsta").value.trim().replace(/^@+/, "");
+    var message = fMessage.value.trim();
+    var consent = document.getElementById("fConsent").checked;
+    var amt = Number(fAmount.value);
+
+    var problems = [];
+    if (!name) problems.push("your name");
+    if (!insta) problems.push("your Instagram username");
+    if (!isFinite(amt) || amt < MIN) problems.push("an amount chosen (at least $1)");
+    if (!consent) problems.push("the consent box ticked");
+
+    if (problems.length) {
+      formError.textContent = "Almost there — we still need " + problems.join(", ") + ".";
+      formError.classList.add("show");
+      result.classList.remove("show");
+      formError.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    formError.classList.remove("show");
+    setAmount(amt);
+
+    summaryText =
+      "THE EGG PROJECT — my request\n" +
+      "Name: " + name + "\n" +
+      "Instagram: @" + insta + "\n" +
+      "Amount: " + fmt(amount) + "\n" +
+      "Points: " + pointsFor(amount).toLocaleString("en-US") + " ($1 = 100 points)" +
+      (message ? "\nMessage for the Reel: " + message : "");
+
+    summaryBox.textContent = summaryText;
+    copyLabel.textContent = "Copy my request";
+    result.classList.add("show");
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  copyBtn.addEventListener("click", function(){
+    function done(){ copyLabel.textContent = "Copied — now paste it on Instagram"; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = summaryText;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { copyLabel.textContent = "Long-press the text above to copy"; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summaryText).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  /* ---- hamburger drawer: profile, points, about, contact ---- */
+  var menuBtn = document.getElementById("menuBtn");
+  var drawer = document.getElementById("drawer");
+  var drawerOverlay = document.getElementById("drawerOverlay");
+  var drawerClose = document.getElementById("drawerClose");
+
+  function openDrawer(){
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    menuBtn.setAttribute("aria-expanded", "true");
+    drawerOverlay.hidden = false;
+    requestAnimationFrame(function(){ drawerOverlay.classList.add("show"); });
+    document.body.style.overflow = "hidden";
+    drawerClose.focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    menuBtn.setAttribute("aria-expanded", "false");
+    drawerOverlay.classList.remove("show");
+    setTimeout(function(){ drawerOverlay.hidden = true; }, reduceMotion ? 0 : 260);
+    document.body.style.overflow = "";
+  }
+  menuBtn.addEventListener("click", openDrawer);
+  drawerClose.addEventListener("click", function(){ closeDrawer(); menuBtn.focus(); });
+  drawerOverlay.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && drawer.classList.contains("open")) { closeDrawer(); menuBtn.focus(); }
+  });
+  Array.prototype.slice.call(drawer.querySelectorAll("[data-close-drawer]")).forEach(function(a){
+    a.addEventListener("click", closeDrawer);
+  });
+
+  /* ---- live preview: amount, Instagram ID and message,
+         updating on every letter typed, plus profile + points ---- */
+  var fInsta = document.getElementById("fInsta");
+  var previewEgg = document.getElementById("previewEgg");
+  var heroAmount = document.getElementById("heroAmount");
+  var heroHandle = document.getElementById("heroHandle");
+  var previewAmount = document.getElementById("previewAmount");
+  var previewHandle = document.getElementById("previewHandle");
+  var previewMessage = document.getElementById("previewMessage");
+  var previewPoints = document.getElementById("previewPoints");
+  var profileName = document.getElementById("profileName");
+  var profileHandle = document.getElementById("profileHandle");
+  var profilePoints = document.getElementById("profilePoints");
+  var profilePointsSub = document.getElementById("profilePointsSub");
+  var spotAvatar = document.getElementById("spotAvatar");
+  var spotHandle = document.getElementById("spotHandle");
+  var spotSub = document.getElementById("spotSub");
+  var spotPoints = document.getElementById("spotPoints");
+
+  function popEgg(el){
+    if (!el || reduceMotion) return;
+    el.classList.remove("pop");
+    void el.offsetWidth;
+    el.classList.add("pop");
+  }
+
+  function updateLive(pop){
+    var typedAmount = Number(fAmount.value) || Number(customAmount.value) || null;
+    var shown = amount !== null ? amount : typedAmount;
+    var handle = fInsta.value.trim().replace(/^@+/, "").replace(/\s+/g, "");
+    var handleText = handle ? "@" + handle : "@yourusername";
+    var message = fMessage.value.trim();
+    var name = fName.value.trim();
+    var pts = shown ? pointsFor(shown) : 0;
+
+    heroAmount.textContent = shown ? fmt(shown) : "$ \u2014";
+    heroHandle.textContent = handleText;
+    previewAmount.textContent = shown ? fmt(shown) : "$ \u2014";
+    previewHandle.textContent = handleText;
+    previewMessage.textContent = message || "Your message will appear here";
+    previewPoints.textContent = pts.toLocaleString("en-US") + " points \u00b7 $1 = 100 points";
+
+    profileName.textContent = name || "Your profile";
+    profileHandle.textContent = handleText;
+    profilePoints.textContent = pts.toLocaleString("en-US");
+    profilePointsSub.textContent = shown
+      ? "for " + fmt(shown) + " \u00b7 $1 = 100 points \u00b7 buy more to stay on top"
+      : "$1 = 100 points \u00b7 whoever buys more stays on top of the leaderboard";
+
+    spotAvatar.textContent = handle ? handle.charAt(0).toUpperCase() : "?";
+    spotHandle.textContent = handleText;
+    spotPoints.textContent = pts.toLocaleString("en-US");
+    spotSub.textContent = shown
+      ? "Ranked by your total points \u2014 buy more eggs to earn more points and climb to the top."
+      : "Pick an amount above \u2014 your points will show here live. Buy more to climb to the top.";
+
+    if (pop) { popEgg(previewEgg); }
+  }
+
+  [fInsta, fMessage, fName, fAmount, customAmount].forEach(function(el){
+    el.addEventListener("input", function(){ updateLive(true); });
+  });
+  priceBtns.forEach(function(b){
+    b.addEventListener("click", function(){ updateLive(true); });
+  });
+  form.addEventListener("submit", function(){ updateLive(false); });
+
+
+  /* ---- create account + log in (profile for this visit; nothing is
+         sent or saved on a server yet, as the modal note says) ---- */
+  var authOverlay = document.getElementById("authOverlay");
+  var authTitle = document.getElementById("authTitle");
+  var authSub = document.getElementById("authSub");
+  var createForm = document.getElementById("createForm");
+  var loginForm = document.getElementById("loginForm");
+  var createError = document.getElementById("createError");
+  var loginError = document.getElementById("loginError");
+  var topLoginBtn = document.getElementById("topLoginBtn");
+  var topCreateBtn = document.getElementById("topCreateBtn");
+  var userChip = document.getElementById("userChip");
+  var chipAvatar = document.getElementById("chipAvatar");
+  var chipName = document.getElementById("chipName");
+  var drawerAuthOut = document.getElementById("drawerAuthOut");
+  var drawerAuthIn = document.getElementById("drawerAuthIn");
+  var authStatusText = document.getElementById("authStatusText");
+  var currentUser = null;    /* {name, handle, email} */
+  var sessionAccount = null; /* account created this visit, memory only */
+  var lastAuthTrigger = null;
+
+  function hashPw(str){
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+    return h;
+  }
+  function cleanHandle(v){ return v.trim().replace(/^@+/, "").replace(/\s+/g, ""); }
+  function validHandle(h){ return /^[A-Za-z0-9._]{1,30}$/.test(h); }
+  function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+  function setAuthMode(mode){
+    var create = mode !== "login";
+    createForm.hidden = !create;
+    loginForm.hidden = create;
+    document.getElementById("tabCreate").setAttribute("aria-selected", create ? "true" : "false");
+    document.getElementById("tabLogin").setAttribute("aria-selected", create ? "false" : "true");
+    authTitle.textContent = create ? "Create your account" : "Welcome back";
+    authSub.textContent = create
+      ? "Your name, Instagram page and points \u2014 all in your profile."
+      : "Log in to see your profile and your points.";
+    createError.classList.remove("show");
+    loginError.classList.remove("show");
+  }
+  function openAuth(mode, trigger){
+    lastAuthTrigger = trigger || null;
+    if (drawer.classList.contains("open")) closeDrawer();
+    setAuthMode(mode);
+    authOverlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    var first = mode === "login" ? document.getElementById("lId") : document.getElementById("cName");
+    setTimeout(function(){ try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); } }, 60);
+  }
+  function closeAuth(){
+    authOverlay.hidden = true;
+    document.body.style.overflow = "";
+    if (lastAuthTrigger) lastAuthTrigger.focus();
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-open-auth]")).forEach(function(b){
+    b.addEventListener("click", function(){ openAuth(b.getAttribute("data-open-auth"), b); });
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-auth-tab]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      setAuthMode(b.getAttribute("data-auth-tab"));
+      var first = b.getAttribute("data-auth-tab") === "login"
+        ? document.getElementById("lId") : document.getElementById("cName");
+      try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); }
+    });
+  });
+  document.getElementById("authClose").addEventListener("click", closeAuth);
+  authOverlay.addEventListener("click", function(e){ if (e.target === authOverlay) closeAuth(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !authOverlay.hidden) closeAuth();
+  });
+  Array.prototype.slice.call(document.querySelectorAll("[data-pw-toggle]")).forEach(function(b){
+    b.addEventListener("click", function(){
+      var input = document.getElementById(b.getAttribute("data-pw-toggle"));
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      b.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      input.focus();
+    });
+  });
+
+  function updateAuthUI(){
+    var loggedIn = !!currentUser;
+    topLoginBtn.hidden = loggedIn;
+    topCreateBtn.hidden = loggedIn;
+    userChip.hidden = !loggedIn;
+    drawerAuthOut.hidden = loggedIn;
+    drawerAuthIn.hidden = !loggedIn;
+    if (loggedIn) {
+      chipAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+      chipName.textContent = currentUser.name.split(" ")[0];
+      authStatusText.textContent = "Logged in as " + currentUser.name +
+        (currentUser.handle ? " \u00b7 @" + currentUser.handle : "");
+    }
+  }
+  function finishAuth(user){
+    currentUser = user;
+    if (user.name) fName.value = user.name;
+    if (user.handle) fInsta.value = "@" + user.handle;
+    updateAuthUI();
+    updateLive(true);
+    authOverlay.hidden = true;
+    document.body.style.overflow = "";
+    /* show the profile + points straight away */
+    setTimeout(openDrawer, reduceMotion ? 0 : 120);
+  }
+  function showAuthError(el, msg){
+    el.textContent = msg;
+    el.classList.add("show");
+  }
+
+  createForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("cName").value.trim();
+    var handle = cleanHandle(document.getElementById("cInsta").value);
+    var email = document.getElementById("cEmail").value.trim();
+    var pw = document.getElementById("cPassword").value;
+    if (!name) return showAuthError(createError, "Please enter your name.");
+    if (!validHandle(handle)) return showAuthError(createError, "Please enter your Instagram username \u2014 letters, numbers, dots and underscores only.");
+    if (!validEmail(email)) return showAuthError(createError, "Please enter a valid email address.");
+    if (pw.length < 6) return showAuthError(createError, "Password needs at least 6 characters.");
+    sessionAccount = { name: name, handle: handle, email: email.toLowerCase(), pwHash: hashPw(pw) };
+    document.getElementById("cPassword").value = "";
+    finishAuth({ name: name, handle: handle, email: email });
+  });
+
+  loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var id = document.getElementById("lId").value.trim();
+    var pw = document.getElementById("lPassword").value;
+    if (!id) return showAuthError(loginError, "Please enter your email or Instagram username.");
+    if (pw.length < 6) return showAuthError(loginError, "Password needs at least 6 characters.");
+    var handle = cleanHandle(id);
+    if (sessionAccount &&
+        (id.toLowerCase() === sessionAccount.email || handle.toLowerCase() === sessionAccount.handle.toLowerCase())) {
+      if (hashPw(pw) !== sessionAccount.pwHash) {
+        return showAuthError(loginError, "That password doesn\u2019t match the account created in this visit. Try again.");
+      }
+      document.getElementById("lPassword").value = "";
+      return finishAuth({ name: sessionAccount.name, handle: sessionAccount.handle, email: sessionAccount.email });
+    }
+    document.getElementById("lPassword").value = "";
+    if (id.indexOf("@") > 0 && validEmail(id)) {
+      var pretty = id.split("@")[0].replace(/[._-]+/g, " ").trim();
+      pretty = pretty ? pretty.charAt(0).toUpperCase() + pretty.slice(1) : "Your profile";
+      finishAuth({ name: pretty, handle: "", email: id });
+    } else if (validHandle(handle)) {
+      finishAuth({ name: handle, handle: handle, email: "" });
+    } else {
+      showAuthError(loginError, "Please enter a valid email or Instagram username.");
+    }
+  });
+
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    currentUser = null;
+    fName.value = "";
+    fInsta.value = "";
+    updateAuthUI();
+    updateLive(false);
+    closeDrawer();
+    menuBtn.focus();
+  });
+  userChip.addEventListener("click", openDrawer);
+  updateAuthUI();
+
+  render();
+  updateLive(false);
+})();
+</script>
+</body>
+</html>
