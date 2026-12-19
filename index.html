@@ -1197,18 +1197,68 @@
   var SUPABASE_KEY='sb_publishable_wmKMidaDzce7uadoWTyG9w_EXzWAKEl';
   var note=document.querySelector('.auth-note');
   if(note) note.textContent='Your account is saved securely. Your email stays private — only your Instagram ID and points appear on the leaderboard.';
+  function showErr(id,msg){var e=document.getElementById(id); if(e){e.textContent=msg; e.classList.add('show');}}
+  function setLoggedIn(name,insta,email){
+    try{localStorage.setItem('egg_user',JSON.stringify({name:name,insta:insta,email:email}));}catch(e){}
+    var ov=document.getElementById('authOverlay'); if(ov) ov.hidden=true;
+    var tc=document.getElementById('topCreateBtn'); if(tc) tc.hidden=true;
+    var tl=document.getElementById('topLoginBtn'); if(tl) tl.hidden=true;
+    var chip=document.getElementById('userChip'); if(chip) chip.hidden=false;
+    var cn=document.getElementById('chipName'); if(cn) cn.textContent=name||insta||'Profile';
+    var ca=document.getElementById('chipAvatar'); if(ca) ca.textContent=((name||insta||'E').charAt(0)||'E').toUpperCase();
+    var pn=document.getElementById('profileName'); if(pn) pn.textContent=name||'Your profile';
+    var ph=document.getElementById('profileHandle'); if(ph) ph.textContent='@'+String(insta||'').replace(/^@/,'');
+    var out=document.getElementById('drawerAuthOut'); if(out) out.hidden=true;
+    var inn=document.getElementById('drawerAuthIn'); if(inn) inn.hidden=false;
+    var st=document.getElementById('authStatusText'); if(st) st.textContent='Logged in as @'+String(insta||'').replace(/^@/,'');
+    var fn=document.getElementById('fName'); if(fn&&name) fn.value=name;
+    var fi=document.getElementById('fInsta'); if(fi&&insta) fi.value='@'+String(insta).replace(/^@/,'');
+  }
+  try{var saved=JSON.parse(localStorage.getItem('egg_user')||'null'); if(saved) setLoggedIn(saved.name,saved.insta,saved.email);}catch(e){}
+  var logout=document.getElementById('logoutBtn');
+  if(logout) logout.addEventListener('click',function(){try{localStorage.removeItem('egg_user');}catch(e){} location.reload();},true);
   var form=document.getElementById('createForm');
   if(form){
-    form.addEventListener('submit',function(){
-      var name=(document.getElementById('cName')||{}).value||'';
-      var insta=((document.getElementById('cInsta')||{}).value||'').replace(/^@/,'');
-      var email=(document.getElementById('cEmail')||{}).value||'';
-      if(!name||!insta||!email) return;
-      fetch(SUPABASE_URL+'/rest/v1/egg_users',{
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var name=(document.getElementById('cName')||{}).value.trim();
+      var insta=((document.getElementById('cInsta')||{}).value||'').trim().replace(/^@/,'');
+      var email=(document.getElementById('cEmail')||{}).value.trim();
+      var pw=(document.getElementById('cPassword')||{}).value||'';
+      if(!name||!insta||!email||pw.length<6){showErr('createError','Please fill name, Instagram ID, email and a password of at least 6 characters.'); return;}
+      if(insta.indexOf('@')>-1){showErr('createError','Instagram ID field-il email idanda — @username mathram idu.'); return;}
+      fetch(SUPABASE_URL+'/auth/v1/signup',{
         method:'POST',
-        headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
-        body:JSON.stringify({name:name,email:email,instagram_id:insta})
-      }).catch(function(){});
+        headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({email:email,password:pw,data:{name:name,instagram_id:insta}})
+      }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});}).then(function(res){
+        if(!res.ok){showErr('createError',(res.d&&res.d.msg)||'Account undakkan pattiyilla. Email already use cheythittundo ennu nokku.'); return;}
+        fetch(SUPABASE_URL+'/rest/v1/egg_users',{
+          method:'POST',
+          headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},
+          body:JSON.stringify({name:name,email:email,instagram_id:insta})
+        }).catch(function(){});
+        if(res.d&&res.d.access_token){setLoggedIn(name,insta,email);}
+        else{showErr('createError','Account ready. Email-il confirmation link vannittundu, athu click cheythittu Log in cheyyu.');}
+      }).catch(function(){showErr('createError','Network error. Veendum try cheyyu.');});
+    },true);
+  }
+  var login=document.getElementById('loginForm');
+  if(login){
+    login.addEventListener('submit',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var email=(document.getElementById('lId')||{}).value.trim();
+      var pw=(document.getElementById('lPassword')||{}).value||'';
+      if(email.indexOf('@')<0){showErr('loginError','Log in cheyyan email idu.'); return;}
+      fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{
+        method:'POST',
+        headers:{'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({email:email,password:pw})
+      }).then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d};});}).then(function(res){
+        if(!res.ok||!res.d.access_token){showErr('loginError','Wrong email or password.'); return;}
+        var meta=(res.d.user&&res.d.user.user_metadata)||{};
+        setLoggedIn(meta.name||'',meta.instagram_id||'',email);
+      }).catch(function(){showErr('loginError','Network error. Veendum try cheyyu.');});
     },true);
   }
   fetch(SUPABASE_URL+'/rest/v1/egg_users?select=instagram_id,points&order=points.desc&limit=20',{
